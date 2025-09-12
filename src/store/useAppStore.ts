@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { AppStore, Project, UserProgress, Stage, StageStatus, ProjectStatus, Priority } from '@/types';
 import { CYCLE_STAGES, MAX_ACTIVE_PROJECTS, XP_PER_LEVEL } from '@/types';
+import { canWorkOnProject, isStageOverdue, getProjectCycleStatus } from '@/lib/time-utils';
 
 // Helper function to create a new stage
 const createStage = (stageData: typeof CYCLE_STAGES[0], projectId: string): Stage => ({
@@ -31,6 +32,21 @@ const createProject = (title: string, description: string, priority: Priority): 
     createdAt: now,
     updatedAt: now,
     totalXP: 0
+  };
+};
+
+// Helper function to convert date strings back to Date objects
+const hydrateProject = (project: any): Project => {
+  return {
+    ...project,
+    createdAt: new Date(project.createdAt),
+    updatedAt: new Date(project.updatedAt),
+    completedAt: project.completedAt ? new Date(project.completedAt) : undefined,
+    archivedAt: project.archivedAt ? new Date(project.archivedAt) : undefined,
+    stages: project.stages.map((stage: any) => ({
+      ...stage,
+      completedAt: stage.completedAt ? new Date(stage.completedAt) : undefined
+    }))
   };
 };
 
@@ -119,11 +135,24 @@ export const useAppStore = create<AppStore>()(
       // Stage management actions
       completeStage: (projectId: string, stageId: string) => {
         const state = get();
+        
+        // Check if user can work (not in lockout)
+        if (!canWorkOnProject()) {
+          set({ error: 'Work is locked until tomorrow at 9:00 AM' });
+          return;
+        }
+        
         const project = state.projects.find(p => p.id === projectId);
         if (!project) return;
 
         const stage = project.stages.find(s => s.id === stageId);
         if (!stage || stage.isLocked || stage.status === 'completed') return;
+        
+        // Check if stage is overdue
+        if (isStageOverdue(project.createdAt, stage.day)) {
+          set({ error: 'This stage is overdue and cannot be completed' });
+          return;
+        }
 
         const now = new Date();
         const updatedStage: Stage = {
@@ -167,6 +196,13 @@ export const useAppStore = create<AppStore>()(
 
       advanceToNextStage: (projectId: string) => {
         const state = get();
+        
+        // Check if user can work (not in lockout)
+        if (!canWorkOnProject()) {
+          set({ error: 'Work is locked until tomorrow at 9:00 AM' });
+          return;
+        }
+        
         const project = state.projects.find(p => p.id === projectId);
         if (!project) return;
 
@@ -236,7 +272,13 @@ export const useAppStore = create<AppStore>()(
       partialize: (state) => ({
         projects: state.projects,
         userProgress: state.userProgress
-      })
+      }),
+      // Hydrate dates when loading from storage
+      onRehydrateStorage: () => (state) => {
+        if (state) {
+          state.projects = state.projects.map(hydrateProject);
+        }
+      }
     }
   )
 );

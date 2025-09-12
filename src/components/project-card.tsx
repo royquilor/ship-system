@@ -15,6 +15,7 @@ import {
   formatProjectDuration,
   getPriorityBgColor
 } from '@/lib/project-utils';
+import { canWorkOnProject, isStageOverdue as isStageOverdueTime } from '@/lib/time-utils';
 
 interface ProjectCardProps {
   project: Project;
@@ -34,6 +35,8 @@ export function ProjectCard({ project, isActive = false }: ProjectCardProps) {
   const projectStatus = getProjectStatus(project);
   const daysRemaining = getDaysRemainingInStage(project);
   const isOverdue = isStageOverdue(project);
+  const canWork = canWorkOnProject();
+  const isStageOverdueByTime = currentStage ? isStageOverdueTime(project.createdAt, currentStage.day) : false;
 
   const handleCompleteStage = () => {
     if (currentStage && !currentStage.isLocked && currentStage.status !== 'completed') {
@@ -55,7 +58,8 @@ export function ProjectCard({ project, isActive = false }: ProjectCardProps) {
 
   const getStatusType = (): 'secured' | 'in-process' | 'ready' | 'high-priority' => {
     if (projectStatus === 'completed') return 'secured';
-    if (isOverdue) return 'high-priority';
+    if (isOverdue || isStageOverdueByTime) return 'high-priority';
+    if (!canWork) return 'ready'; // Show as ready but locked
     if (projectStatus === 'in-progress') return 'in-process';
     return 'ready';
   };
@@ -127,6 +131,19 @@ export function ProjectCard({ project, isActive = false }: ProjectCardProps) {
           <span>{project.totalXP} XP</span>
         </div>
 
+        {/* Lockout Status */}
+        {!canWork && (
+          <div className="p-2 bg-accent-red/10 border border-accent-red/20 rounded text-xs text-accent-red">
+            🔒 Work locked until tomorrow at 9:00 AM
+          </div>
+        )}
+        
+        {isStageOverdueByTime && (
+          <div className="p-2 bg-accent-red/10 border border-accent-red/20 rounded text-xs text-accent-red">
+            ⚠️ Stage overdue - cannot be completed
+          </div>
+        )}
+
         {/* Actions */}
         <div className="flex gap-2 pt-2">
           {!isActive && (
@@ -140,7 +157,7 @@ export function ProjectCard({ project, isActive = false }: ProjectCardProps) {
             </Button>
           )}
           
-          {currentStage && currentStage.status === 'ready' && !currentStage.isLocked && (
+          {currentStage && currentStage.status === 'ready' && !currentStage.isLocked && canWork && !isStageOverdueByTime && (
             <Button
               size="sm"
               onClick={handleCompleteStage}
@@ -150,7 +167,7 @@ export function ProjectCard({ project, isActive = false }: ProjectCardProps) {
             </Button>
           )}
           
-          {currentStage && currentStage.status === 'completed' && project.currentStage < 10 && (
+          {currentStage && currentStage.status === 'completed' && project.currentStage < 10 && canWork && (
             <Button
               variant="outline"
               size="sm"

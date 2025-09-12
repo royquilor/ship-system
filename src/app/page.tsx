@@ -8,8 +8,11 @@ import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectCreateDialog } from "@/components/project-create-dialog";
 import { UserProgress } from "@/components/user-progress";
+import { LockoutStatus } from "@/components/lockout-status";
+import { DeadlineTracker } from "@/components/deadline-tracker";
 import { useAppStore } from "@/store/useAppStore";
 import { getCurrentStage, getProjectProgress } from "@/lib/project-utils";
+import { canWorkOnProject } from "@/lib/time-utils";
 
 export default function Home() {
   const { projects, userProgress, activeProjectId, error } = useAppStore();
@@ -18,6 +21,7 @@ export default function Home() {
   const activeProject = activeProjectId ? projects.find(p => p.id === activeProjectId) : null;
   const currentStage = activeProject ? getCurrentStage(activeProject) : null;
   const projectProgress = activeProject ? getProjectProgress(activeProject) : 0;
+  const canWork = canWorkOnProject();
 
   return (
     <div className="min-h-screen bg-background">
@@ -36,8 +40,8 @@ export default function Home() {
                 Level {userProgress.level} • {userProgress.totalXP} XP
               </span>
               <ProjectCreateDialog>
-                <Button className="text-sm">
-                  New Project
+                <Button className="text-sm" disabled={!canWork}>
+                  {canWork ? 'New Project' : 'Locked'}
                 </Button>
               </ProjectCreateDialog>
             </div>
@@ -57,6 +61,12 @@ export default function Home() {
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
         <div className="max-w-6xl mx-auto space-y-8">
+          
+          {/* Lockout Status */}
+          <LockoutStatus />
+          
+          {/* Deadline Tracker */}
+          <DeadlineTracker />
           
           {/* Active Project Focus */}
           {activeProject && (
