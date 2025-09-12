@@ -1,44 +1,148 @@
+'use client';
+
 import { TaskCard } from "@/components/ui/task-card";
 import { StatusLabel } from "@/components/ui/status-label";
 import { ProgressIndicator } from "@/components/ui/progress-indicator";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { ProjectCard } from "@/components/project-card";
+import { ProjectCreateDialog } from "@/components/project-create-dialog";
+import { UserProgress } from "@/components/user-progress";
+import { useAppStore } from "@/store/useAppStore";
+import { getCurrentStage, getProjectProgress } from "@/lib/project-utils";
 
 export default function Home() {
+  const { projects, userProgress, activeProjectId, error } = useAppStore();
+  
+  const activeProjects = projects.filter(p => p.status === 'active');
+  const activeProject = activeProjectId ? projects.find(p => p.id === activeProjectId) : null;
+  const currentStage = activeProject ? getCurrentStage(activeProject) : null;
+  const projectProgress = activeProject ? getProjectProgress(activeProject) : 0;
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b border-border">
         <div className="container mx-auto px-4 py-6">
-          <h1 className="text-2xl font-mono font-semibold">Ship System</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Constraint-driven tool for consistently shipping creative projects
-          </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-mono font-semibold">Ship System</h1>
+              <p className="text-sm text-muted-foreground mt-1">
+                Constraint-driven tool for consistently shipping creative projects
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-muted-foreground">
+                Level {userProgress.level} • {userProgress.totalXP} XP
+              </span>
+              <ProjectCreateDialog>
+                <Button className="text-sm">
+                  New Project
+                </Button>
+              </ProjectCreateDialog>
+            </div>
+          </div>
         </div>
       </header>
 
+      {/* Error Display */}
+      {error && (
+        <div className="container mx-auto px-4 py-4">
+          <div className="p-3 bg-accent-red/10 border border-accent-red/20 rounded-md">
+            <p className="text-sm text-accent-red">{error}</p>
+          </div>
+        </div>
+      )}
+
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
-        <div className="max-w-4xl mx-auto space-y-8">
+        <div className="max-w-6xl mx-auto space-y-8">
           
-          {/* Design System Showcase */}
+          {/* Active Project Focus */}
+          {activeProject && (
+            <section className="space-y-4">
+              <h2 className="text-lg font-mono font-semibold">Current Focus</h2>
+              <div className="grid gap-6 lg:grid-cols-3">
+                <div className="lg:col-span-2">
+                  <ProjectCard project={activeProject} isActive={true} />
+                </div>
+                <div className="space-y-4">
+                  <UserProgress />
+                  
+                  {currentStage && (
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-base">Current Stage</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div>
+                          <h4 className="text-sm font-medium">Day {activeProject.currentStage}: {currentStage.name}</h4>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            {currentStage.description}
+                          </p>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex justify-between text-xs text-muted-foreground">
+                            <span>Stage Progress</span>
+                            <span>{currentStage.status === 'completed' ? '100%' : '0%'}</span>
+                          </div>
+                          <ProgressIndicator 
+                            value={currentStage.status === 'completed' ? 100 : 0} 
+                            type="linear" 
+                            size="sm" 
+                          />
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          Reward: {currentStage.xpReward} XP
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Projects Overview */}
+          <section className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-mono font-semibold">Projects</h2>
+              <div className="text-sm text-muted-foreground">
+                {activeProjects.length}/3 active
+              </div>
+            </div>
+            
+            {activeProjects.length > 0 ? (
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {activeProjects.map(project => (
+                  <ProjectCard 
+                    key={project.id} 
+                    project={project} 
+                    isActive={project.id === activeProjectId}
+                  />
+                ))}
+              </div>
+            ) : (
+              <Card>
+                <CardContent className="py-12 text-center">
+                  <div className="space-y-3">
+                    <h3 className="text-base font-medium">No Active Projects</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Create your first project to start shipping consistently
+                    </p>
+                    <ProjectCreateDialog>
+                      <Button>Create Project</Button>
+                    </ProjectCreateDialog>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+          </section>
+
+          {/* Design System Showcase (for development) */}
           <section className="space-y-6">
             <h2 className="text-lg font-mono font-semibold">Design System</h2>
             
-            {/* Typography */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Typography</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <p className="text-base">Base text (16px) - Body, default text</p>
-                  <p className="text-sm">Small text (14px) - Secondary labels, metadata</p>
-                  <p className="text-xs">Extra small (12px) - Timestamps, captions, system info</p>
-                </div>
-              </CardContent>
-            </Card>
-
             {/* Status Labels */}
             <Card>
               <CardHeader>
@@ -111,85 +215,6 @@ export default function Home() {
                 />
               </CardContent>
             </Card>
-
-            {/* Buttons */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Buttons</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-3">
-                  <Button>Primary Action</Button>
-                  <Button variant="secondary">Secondary</Button>
-                  <Button variant="outline">Outline</Button>
-                  <Button variant="ghost">Ghost</Button>
-                  <Button variant="destructive">Destructive</Button>
-                </div>
-              </CardContent>
-            </Card>
-          </section>
-
-          {/* Ship System Preview */}
-          <section className="space-y-6">
-            <h2 className="text-lg font-mono font-semibold">Ship System Preview</h2>
-            
-            <div className="grid gap-6 md:grid-cols-2">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">Active Projects</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="text-xs text-muted-foreground">
-                    Limited to 3 active ideas
-                  </div>
-                  <TaskCard
-                    title="E-commerce Dashboard"
-                    description="Build analytics dashboard for online store"
-                    status="in-process"
-                    progress={40}
-                    deadline="Day 5 of 10"
-                  />
-                  <TaskCard
-                    title="Mobile App Prototype"
-                    description="Create wireframes and user flows"
-                    status="ready"
-                    progress={0}
-                    deadline="Day 1 of 10"
-                  />
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">Current Cycle</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Day 1: Ideation</span>
-                      <StatusLabel status="secured">Complete</StatusLabel>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Day 2: Scope / PRD</span>
-                      <StatusLabel status="secured">Complete</StatusLabel>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Days 3-7: Build</span>
-                      <StatusLabel status="in-process">In Progress</StatusLabel>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Days 8-9: Ship</span>
-                      <StatusLabel status="ready">Ready</StatusLabel>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Day 10: Review</span>
-                      <StatusLabel status="ready">Ready</StatusLabel>
-                    </div>
-                  </div>
-                  <ProgressIndicator value={40} type="linear" size="md" />
-                </CardContent>
-              </Card>
-            </div>
           </section>
         </div>
       </main>
