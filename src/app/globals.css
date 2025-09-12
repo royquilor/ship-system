@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Functional Minimal Tech Design System */
+  
+  /* Typography - Geist Mono focused */
+  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans);
+  
+  /* Base Monochrome Colors */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  
+  /* Functional Accent Colors (status-based) */
+  --color-accent-green: var(--accent-green);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-red: var(--accent-red);
+  
+  /* Card System */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  /* Input System */
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  /* Spacing Tokens (8px baseline grid) */
+  --space-xs: 0.25rem; /* 4px */
+  --space-sm: 0.5rem;  /* 8px */
+  --space-md: 1rem;    /* 16px */
+  --space-lg: 1.5rem;  /* 24px */
+  
+  /* Border Radius (minimal) */
+  --radius-sm: 0.125rem; /* 2px */
+  --radius-md: 0.25rem;  /* 4px */
+  --radius-lg: 0.375rem; /* 6px */
+  
+  /* Legacy shadcn/ui compatibility */
+  --color-primary: var(--fg);
+  --color-primary-foreground: var(--bg);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--fg);
+  --color-destructive: var(--accent-red);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--card-foreground);
+}
+
+:root {
+  /* Functional Minimal Tech - Light Mode */
+  
+  /* Base Monochrome */
+  --bg: #FFFFFF;
+  --fg: #111111;
+  --muted: #666666;
+  --border: #E5E5E5;
+  
+  /* Functional Accent Colors (status-based) */
+  --accent-green: #16A34A;  /* success/secured */
+  --accent-yellow: #EAB308; /* in-process/warning */
+  --accent-blue: #2563EB;   /* info/ready */
+  --accent-red: #DC2626;    /* error/high priority */
+  
+  /* Card System */
+  --card: #FFFFFF;
+  --card-foreground: #111111;
+  
+  /* Input System */
+  --input: #E5E5E5;
+  --ring: #666666;
+  
+  /* Legacy compatibility */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --primary: var(--fg);
+  --primary-foreground: var(--bg);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--fg);
+  --muted-foreground: var(--muted);
+  --accent: var(--muted);
+  --accent-foreground: var(--fg);
+  --destructive: var(--accent-red);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --radius: 0.25rem; /* 4px max as per design system */
+}
+
+.dark {
+  /* Functional Minimal Tech - Dark Mode */
+  
+  /* Base Monochrome */
+  --bg: #000000;
+  --fg: #F8F8F8;
+  --muted: #666666;
+  --border: #222222;
+  
+  /* Functional Accent Colors (same as light mode) */
+  --accent-green: #16A34A;  /* success/secured */
+  --accent-yellow: #EAB308; /* in-process/warning */
+  --accent-blue: #2563EB;   /* info/ready */
+  --accent-red: #DC2626;    /* error/high priority */
+  
+  /* Card System */
+  --card: #000000;
+  --card-foreground: #F8F8F8;
+  
+  /* Input System */
+  --input: #222222;
+  --ring: #666666;
+  
+  /* Legacy compatibility */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --primary: var(--fg);
+  --primary-foreground: var(--bg);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--fg);
+  --muted-foreground: var(--muted);
+  --accent: var(--muted);
+  --accent-foreground: var(--fg);
+  --destructive: var(--accent-red);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-mono;
+    font-feature-settings: "liga" 0; /* Disable ligatures for monospace */
+  }
+  
+  /* Typography System - 3 sizes max */
+  .text-base {
+    @apply text-base leading-tight; /* 16px, tight line height */
+  }
+  
+  .text-sm {
+    @apply text-sm leading-tight; /* 14px, tight line height */
+  }
+  
+  .text-xs {
+    @apply text-xs leading-tight; /* 12px, tight line height */
+  }
+  
+  /* Functional Accent Colors */
+  .text-accent-green {
+    color: var(--accent-green);
+  }
+  
+  .text-accent-yellow {
+    color: var(--accent-yellow);
+  }
+  
+  .text-accent-blue {
+    color: var(--accent-blue);
+  }
+  
+  .text-accent-red {
+    color: var(--accent-red);
+  }
+  
+  .bg-accent-green {
+    background-color: var(--accent-green);
+  }
+  
+  .bg-accent-yellow {
+    background-color: var(--accent-yellow);
+  }
+  
+  .bg-accent-blue {
+    background-color: var(--accent-blue);
+  }
+  
+  .bg-accent-red {
+    background-color: var(--accent-red);
+  }
+  
+  /* Spacing System - 8px baseline grid */
+  .space-xs { @apply p-1; }   /* 4px */
+  .space-sm { @apply p-2; }   /* 8px */
+  .space-md { @apply p-4; }   /* 16px */
+  .space-lg { @apply p-6; }   /* 24px */
+}
