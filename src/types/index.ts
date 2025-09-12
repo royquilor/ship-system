@@ -34,6 +34,19 @@ export interface Project {
   archivedAt?: Date;
 }
 
+// Achievement system
+export interface Achievement {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  xpReward: number;
+  unlockedAt?: string;
+  category: 'milestone' | 'streak' | 'speed' | 'consistency' | 'special';
+  requirement: number;
+  currentProgress: number;
+}
+
 // User progress and gamification
 export interface UserProgress {
   totalXP: number;
@@ -42,6 +55,10 @@ export interface UserProgress {
   projectsCompleted: number;
   level: number;
   lastActivityDate?: Date;
+  achievements: Achievement[];
+  weeklyXP: number;
+  monthlyXP: number;
+  lastActiveDate: string;
 }
 
 // App state for managing projects and user progress
@@ -123,3 +140,115 @@ export const MAX_ACTIVE_PROJECTS = 3;
 
 // XP thresholds for leveling up
 export const XP_PER_LEVEL = 100;
+
+// Achievement definitions
+export const ACHIEVEMENTS = {
+  // Milestone achievements
+  FIRST_PROJECT: {
+    id: 'first_project',
+    title: 'First Steps',
+    description: 'Complete your first project',
+    icon: '🚀',
+    xpReward: 50,
+    category: 'milestone' as const,
+    requirement: 1
+  },
+  PROJECT_MASTER: {
+    id: 'project_master',
+    title: 'Project Master',
+    description: 'Complete 10 projects',
+    icon: '👑',
+    xpReward: 200,
+    category: 'milestone' as const,
+    requirement: 10
+  },
+  SHIPPING_LEGEND: {
+    id: 'shipping_legend',
+    title: 'Shipping Legend',
+    description: 'Complete 50 projects',
+    icon: '🏆',
+    xpReward: 500,
+    category: 'milestone' as const,
+    requirement: 50
+  },
+  
+  // Streak achievements
+  CONSISTENT_3: {
+    id: 'consistent_3',
+    title: 'Getting Started',
+    description: '3-day work streak',
+    icon: '🔥',
+    xpReward: 25,
+    category: 'streak' as const,
+    requirement: 3
+  },
+  CONSISTENT_7: {
+    id: 'consistent_7',
+    title: 'Week Warrior',
+    description: '7-day work streak',
+    icon: '⚡',
+    xpReward: 75,
+    category: 'streak' as const,
+    requirement: 7
+  },
+  CONSISTENT_30: {
+    id: 'consistent_30',
+    title: 'Month Master',
+    description: '30-day work streak',
+    icon: '💎',
+    xpReward: 300,
+    category: 'streak' as const,
+    requirement: 30
+  },
+  
+  // Speed achievements
+  SPEED_DEMON: {
+    id: 'speed_demon',
+    title: 'Speed Demon',
+    description: 'Complete a project in 5 days',
+    icon: '⚡',
+    xpReward: 100,
+    category: 'speed' as const,
+    requirement: 5
+  },
+  LIGHTNING_FAST: {
+    id: 'lightning_fast',
+    title: 'Lightning Fast',
+    description: 'Complete a project in 3 days',
+    icon: '⚡',
+    xpReward: 200,
+    category: 'speed' as const,
+    requirement: 3
+  },
+  
+  // Consistency achievements
+  DAILY_GRIND: {
+    id: 'daily_grind',
+    title: 'Daily Grind',
+    description: 'Work on projects for 7 consecutive days',
+    icon: '💪',
+    xpReward: 100,
+    category: 'consistency' as const,
+    requirement: 7
+  },
+  
+  // Special achievements
+  EARLY_BIRD: {
+    id: 'early_bird',
+    title: 'Early Bird',
+    description: 'Complete a stage before 10 AM',
+    icon: '🐦',
+    xpReward: 25,
+    category: 'special' as const,
+    requirement: 1
+  },
+  NIGHT_OWL: {
+    id: 'night_owl',
+    title: 'Night Owl',
+    description: 'Complete a stage after 6 PM',
+    icon: '🦉',
+    xpReward: 25,
+    category: 'special' as const,
+    requirement: 1
+  }
+} as const;

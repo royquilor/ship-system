@@ -10,6 +10,8 @@ import { ProjectCreateDialog } from "@/components/project-create-dialog";
 import { UserProgress } from "@/components/user-progress";
 import { LockoutStatus } from "@/components/lockout-status";
 import { DeadlineTracker } from "@/components/deadline-tracker";
+import { UserStats } from "@/components/user-stats";
+import { AchievementDisplay } from "@/components/achievement-display";
 import { useAppStore } from "@/store/useAppStore";
 import { getCurrentStage, getProjectProgress } from "@/lib/project-utils";
 import { canWorkOnProject } from "@/lib/time-utils";
@@ -147,6 +149,34 @@ export default function Home() {
                 </CardContent>
               </Card>
             )}
+          </section>
+
+          {/* User Statistics & Achievements */}
+          <section className="space-y-6">
+            <h2 className="text-lg font-mono font-semibold">Your Progress</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-base">Statistics</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <UserStats userProgress={userProgress} projects={projects} />
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-base">Achievements</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <AchievementDisplay 
+                    achievements={userProgress.achievements || []} 
+                    showProgress={true}
+                    maxItems={6}
+                  />
+                </CardContent>
+              </Card>
+            </div>
           </section>
 
           {/* Design System Showcase (for development) */}

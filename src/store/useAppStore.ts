@@ -3,6 +3,12 @@ import { persist } from 'zustand/middleware';
 import { AppStore, Project, UserProgress, Stage, StageStatus, ProjectStatus, Priority } from '@/types';
 import { CYCLE_STAGES, MAX_ACTIVE_PROJECTS, XP_PER_LEVEL } from '@/types';
 import { canWorkOnProject, isStageOverdue, getProjectCycleStatus } from '@/lib/time-utils';
+import { 
+  initializeAchievements, 
+  checkAchievements, 
+  checkTimeBasedAchievements, 
+  updateStreak 
+} from '@/lib/achievement-utils';
 
 // Helper function to create a new stage
 const createStage = (stageData: typeof CYCLE_STAGES[0], projectId: string): Stage => ({
@@ -63,8 +69,13 @@ const initialState = {
     currentStreak: 0,
     longestStreak: 0,
     projectsCompleted: 0,
-    level: 1
-  },
+    level: 1,
+    lastActivityDate: undefined,
+    achievements: initializeAchievements(),
+    weeklyXP: 0,
+    monthlyXP: 0,
+    lastActiveDate: new Date().toISOString()
+  } as UserProgress,
   activeProjectId: undefined,
   isLoading: false,
   error: undefined
@@ -170,10 +181,19 @@ export const useAppStore = create<AppStore>()(
           .filter(s => s.status === 'completed')
           .reduce((total, s) => total + s.xpReward, 0);
 
-        // Update user progress
+        // Update user progress with streak tracking
         const xpGained = stage.xpReward;
-        const newTotalXP = state.userProgress.totalXP + xpGained;
-        const newLevel = calculateLevel(newTotalXP);
+        const updatedProgress = updateStreak(state.userProgress, now);
+        
+        // Check time-based achievements (early bird, night owl)
+        const timeAchievements = checkTimeBasedAchievements(updatedProgress, now);
+        
+        // Check all achievements
+        const achievementResult = checkAchievements(
+          timeAchievements.updatedProgress,
+          state.projects,
+          xpGained
+        );
 
         set(state => ({
           projects: state.projects.map(p =>
@@ -187,9 +207,9 @@ export const useAppStore = create<AppStore>()(
               : p
           ),
           userProgress: {
-            ...state.userProgress,
-            totalXP: newTotalXP,
-            level: newLevel
+            ...achievementResult.updatedProgress,
+            weeklyXP: achievementResult.updatedProgress.weeklyXP + xpGained,
+            monthlyXP: achievementResult.updatedProgress.monthlyXP + xpGained
           }
         }));
       },
@@ -277,6 +297,10 @@ export const useAppStore = create<AppStore>()(
       onRehydrateStorage: () => (state) => {
         if (state) {
           state.projects = state.projects.map(hydrateProject);
+          // Ensure achievements are always initialized
+          if (!state.userProgress.achievements) {
+            state.userProgress.achievements = initializeAchievements();
+          }
         }
       }
     }
