@@ -1,8 +1,5 @@
 'use client';
 
-import { TaskCard } from "@/components/ui/task-card";
-import { StatusLabel } from "@/components/ui/status-label";
-import { ProgressIndicator } from "@/components/ui/progress-indicator";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/project-card";
@@ -15,6 +12,7 @@ import { AchievementDisplay } from "@/components/achievement-display";
 import { useAppStore } from "@/store/useAppStore";
 import { getCurrentStage, getProjectProgress } from "@/lib/project-utils";
 import { canWorkOnProject } from "@/lib/time-utils";
+import Link from "next/link";
 
 export default function Home() {
   const { projects, userProgress, activeProjectId, error } = useAppStore();
@@ -38,6 +36,12 @@ export default function Home() {
               </p>
             </div>
             <div className="flex items-center gap-3">
+              <Link 
+                href="/design-system"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Design System
+              </Link>
               <span className="text-sm text-muted-foreground">
                 Level {userProgress.level} • {userProgress.totalXP} XP
               </span>
@@ -179,83 +183,6 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Design System Showcase (for development) */}
-          <section className="space-y-6">
-            <h2 className="text-lg font-mono font-semibold">Design System</h2>
-            
-            {/* Status Labels */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Status Labels</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-3">
-                  <StatusLabel status="secured">Secured</StatusLabel>
-                  <StatusLabel status="in-process">In Process</StatusLabel>
-                  <StatusLabel status="ready">Ready</StatusLabel>
-                  <StatusLabel status="high-priority">High Priority</StatusLabel>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Progress Indicators */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Progress Indicators</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div>
-                  <p className="text-sm text-muted-foreground mb-3">Linear Progress</p>
-                  <div className="space-y-3">
-                    <ProgressIndicator value={25} size="sm" />
-                    <ProgressIndicator value={50} size="md" />
-                    <ProgressIndicator value={75} size="lg" />
-                  </div>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground mb-3">Circular Progress</p>
-                  <div className="flex gap-4">
-                    <ProgressIndicator value={25} type="circular" size="sm" />
-                    <ProgressIndicator value={50} type="circular" size="md" />
-                    <ProgressIndicator value={75} type="circular" size="lg" />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Task Cards */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Task Cards</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <TaskCard
-                  title="Review Website Design"
-                  description="Final review of the new landing page design before development"
-                  status="in-process"
-                  progress={65}
-                  deadline="Tomorrow"
-                  priority="high"
-                />
-                <TaskCard
-                  title="User Research Analysis"
-                  description="Analyze user feedback from the latest round of testing"
-                  status="ready"
-                  progress={100}
-                  deadline="Today"
-                  priority="medium"
-                />
-                <TaskCard
-                  title="API Documentation"
-                  description="Update API docs with new endpoints"
-                  status="secured"
-                  progress={0}
-                  deadline="Next Week"
-                  priority="low"
-                />
-              </CardContent>
-            </Card>
-          </section>
         </div>
       </main>
     </div>
