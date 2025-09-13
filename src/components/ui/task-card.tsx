@@ -38,7 +38,12 @@ export function TaskCard({
               </p>
             )}
           </div>
-          <StatusLabel status={status} />
+          <StatusLabel status={status}>
+            {status === 'secured' ? 'Secured' :
+             status === 'in-process' ? 'In Process' :
+             status === 'ready' ? 'Ready' :
+             status === 'high-priority' ? 'High Priority' : status}
+          </StatusLabel>
         </div>
       </CardHeader>
       

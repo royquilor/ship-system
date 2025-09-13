@@ -3,8 +3,8 @@
 
 'use client';
 
-import { Achievement, getAchievementsByCategory, getAchievementProgress } from '@/types';
-import { getAchievementsByCategory as getAchievementsByCategoryUtil, getAchievementProgress as getAchievementProgressUtil } from '@/lib/achievement-utils';
+import { Achievement } from '@/types';
+import { getAchievementsByCategory, getAchievementProgress } from '@/lib/achievement-utils';
 
 interface AchievementDisplayProps {
   achievements: Achievement[];
@@ -22,7 +22,7 @@ export function AchievementDisplay({
   // Ensure achievements is always an array
   const safeAchievements = achievements || [];
   const filteredAchievements = category 
-    ? getAchievementsByCategoryUtil(safeAchievements, category)
+    ? getAchievementsByCategory(safeAchievements, category)
     : safeAchievements;
 
   const displayAchievements = maxItems 
@@ -43,7 +43,7 @@ export function AchievementDisplay({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
       {displayAchievements.map((achievement) => {
-        const progress = getAchievementProgressUtil(achievement);
+        const progress = getAchievementProgress(achievement);
         const isUnlocked = !!achievement.unlockedAt;
 
         return (

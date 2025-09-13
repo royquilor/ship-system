@@ -9,8 +9,9 @@ import { LockoutStatus } from "@/components/lockout-status";
 import { DeadlineTracker } from "@/components/deadline-tracker";
 import { UserStats } from "@/components/user-stats";
 import { AchievementDisplay } from "@/components/achievement-display";
+import { ProgressIndicator } from "@/components/ui/progress-indicator";
 import { useAppStore } from "@/store/useAppStore";
-import { getCurrentStage, getProjectProgress } from "@/lib/project-utils";
+import { getCurrentStage } from "@/lib/project-utils";
 import { canWorkOnProject } from "@/lib/time-utils";
 import Link from "next/link";
 
@@ -20,7 +21,6 @@ export default function Home() {
   const activeProjects = projects.filter(p => p.status === 'active');
   const activeProject = activeProjectId ? projects.find(p => p.id === activeProjectId) : null;
   const currentStage = activeProject ? getCurrentStage(activeProject) : null;
-  const projectProgress = activeProject ? getProjectProgress(activeProject) : 0;
   const canWork = canWorkOnProject();
 
   return (

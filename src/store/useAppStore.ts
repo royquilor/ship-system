@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { AppStore, Project, UserProgress, Stage, StageStatus, ProjectStatus, Priority } from '@/types';
 import { CYCLE_STAGES, MAX_ACTIVE_PROJECTS, XP_PER_LEVEL } from '@/types';
-import { canWorkOnProject, isStageOverdue, getProjectCycleStatus } from '@/lib/time-utils';
+import { canWorkOnProject, isStageOverdue } from '@/lib/time-utils';
 import { 
   initializeAchievements, 
   checkAchievements, 
@@ -42,14 +42,14 @@ const createProject = (title: string, description: string, priority: Priority): 
 };
 
 // Helper function to convert date strings back to Date objects
-const hydrateProject = (project: any): Project => {
+const hydrateProject = (project: Project): Project => {
   return {
     ...project,
     createdAt: new Date(project.createdAt),
     updatedAt: new Date(project.updatedAt),
     completedAt: project.completedAt ? new Date(project.completedAt) : undefined,
     archivedAt: project.archivedAt ? new Date(project.archivedAt) : undefined,
-    stages: project.stages.map((stage: any) => ({
+    stages: project.stages.map((stage) => ({
       ...stage,
       completedAt: stage.completedAt ? new Date(stage.completedAt) : undefined
     }))

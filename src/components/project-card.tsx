@@ -87,7 +87,12 @@ export function ProjectCard({ project, isActive = false }: ProjectCardProps) {
               {project.description}
             </p>
           </div>
-          <StatusLabel status={getStatusType()} />
+          <StatusLabel status={getStatusType()}>
+            {projectStatus === 'completed' ? 'Completed' : 
+             isOverdue || isStageOverdueByTime ? 'Overdue' :
+             !canWork ? 'Locked' :
+             projectStatus === 'in-progress' ? 'In Progress' : 'Ready'}
+          </StatusLabel>
         </div>
       </CardHeader>
 

@@ -34,6 +34,22 @@ const statusConfig = {
 export function StatusLabel({ status, children, className }: StatusLabelProps) {
   const config = statusConfig[status];
   
+  // Safety check to prevent undefined config
+  if (!config) {
+    console.warn(`StatusLabel: Unknown status "${status}"`);
+    return (
+      <span
+        className={cn(
+          "inline-flex items-center px-2 py-1 rounded-full text-xs font-medium",
+          "border border-current text-muted-foreground",
+          className
+        )}
+      >
+        {children || "Unknown"}
+      </span>
+    );
+  }
+  
   return (
     <span
       className={cn(
