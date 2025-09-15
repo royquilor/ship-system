@@ -15,7 +15,7 @@ export default function DesignSystemPage() {
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-mono font-semibold">Design System</h1>
+              <h1 className="text-sm font-mono font-semibold">Design System</h1>
               <p className="text-sm text-muted-foreground mt-1">
                 Functional Minimal Tech Design System
               </p>
@@ -36,22 +36,22 @@ export default function DesignSystemPage() {
           
           {/* Typography */}
           <section className="space-y-6">
-            <h2 className="text-lg font-mono font-semibold">Typography</h2>
+            <h2 className="text-sm font-mono font-semibold">Typography</h2>
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Font System</CardTitle>
+                <CardTitle className="text-sm font-medium">Font System</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <h1 className="text-4xl font-mono font-bold">Heading 1</h1>
-                  <h2 className="text-3xl font-mono font-semibold">Heading 2</h2>
-                  <h3 className="text-2xl font-mono font-medium">Heading 3</h3>
-                  <h4 className="text-xl font-mono font-medium">Heading 4</h4>
-                  <h5 className="text-lg font-mono font-medium">Heading 5</h5>
-                  <h6 className="text-base font-mono font-medium">Heading 6</h6>
+                  <h1 className="text-sm font-mono font-bold">Heading 1</h1>
+                  <h2 className="text-sm font-mono font-semibold">Heading 2</h2>
+                  <h3 className="text-sm font-mono font-medium">Heading 3</h3>
+                  <h4 className="text-sm font-mono font-medium">Heading 4</h4>
+                  <h5 className="text-sm font-mono font-medium">Heading 5</h5>
+                  <h6 className="text-sm font-mono font-medium">Heading 6</h6>
                 </div>
                 <div className="space-y-2">
-                  <p className="text-base">Base text - Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                  <p className="text-sm">Base text - Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                   <p className="text-sm">Small text - Used for secondary information and captions.</p>
                   <p className="text-xs">Extra small text - Used for timestamps and fine print.</p>
                 </div>
@@ -61,11 +61,11 @@ export default function DesignSystemPage() {
 
           {/* Color Palette */}
           <section className="space-y-6">
-            <h2 className="text-lg font-mono font-semibold">Color Palette</h2>
+            <h2 className="text-sm font-mono font-semibold">Color Palette</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base">Base Colors</CardTitle>
+                  <CardTitle className="text-sm">Base Colors</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
@@ -91,7 +91,7 @@ export default function DesignSystemPage() {
               
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base">Functional Accents</CardTitle>
+                  <CardTitle className="text-sm">Functional Accents</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
@@ -119,10 +119,10 @@ export default function DesignSystemPage() {
 
           {/* Status Labels */}
           <section className="space-y-6">
-            <h2 className="text-lg font-mono font-semibold">Status Labels</h2>
+            <h2 className="text-sm font-mono font-semibold">Status Labels</h2>
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Status Indicators</CardTitle>
+                <CardTitle className="text-sm">Status Indicators</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-3">
@@ -137,10 +137,10 @@ export default function DesignSystemPage() {
 
           {/* Progress Indicators */}
           <section className="space-y-6">
-            <h2 className="text-lg font-mono font-semibold">Progress Indicators</h2>
+            <h2 className="text-sm font-mono font-semibold">Progress Indicators</h2>
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Linear Progress</CardTitle>
+                <CardTitle className="text-sm">Linear Progress</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                   <div className="space-y-3">
@@ -162,7 +162,7 @@ export default function DesignSystemPage() {
             
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Circular Progress</CardTitle>
+                <CardTitle className="text-sm">Circular Progress</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex gap-4">
@@ -185,10 +185,10 @@ export default function DesignSystemPage() {
 
           {/* Task Cards */}
           <section className="space-y-6">
-            <h2 className="text-lg font-mono font-semibold">Task Cards</h2>
+            <h2 className="text-sm font-mono font-semibold">Task Cards</h2>
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Task Card Examples</CardTitle>
+                <CardTitle className="text-sm">Task Card Examples</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <TaskCard
@@ -221,10 +221,10 @@ export default function DesignSystemPage() {
 
           {/* Buttons */}
           <section className="space-y-6">
-            <h2 className="text-lg font-mono font-semibold">Buttons</h2>
+            <h2 className="text-sm font-mono font-semibold">Buttons</h2>
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Button Variants</CardTitle>
+                <CardTitle className="text-sm">Button Variants</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-3">
@@ -240,11 +240,11 @@ export default function DesignSystemPage() {
 
           {/* Cards */}
           <section className="space-y-6">
-            <h2 className="text-lg font-mono font-semibold">Cards</h2>
+            <h2 className="text-sm font-mono font-semibold">Cards</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base">Basic Card</CardTitle>
+                  <CardTitle className="text-sm">Basic Card</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
@@ -255,7 +255,7 @@ export default function DesignSystemPage() {
               
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base">Card with Action</CardTitle>
+                  <CardTitle className="text-sm">Card with Action</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground mb-4">
@@ -269,10 +269,10 @@ export default function DesignSystemPage() {
 
           {/* Spacing System */}
           <section className="space-y-6">
-            <h2 className="text-lg font-mono font-semibold">Spacing System</h2>
+            <h2 className="text-sm font-mono font-semibold">Spacing System</h2>
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">8px Grid System</CardTitle>
+                <CardTitle className="text-sm">8px Grid System</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">

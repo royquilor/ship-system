@@ -76,7 +76,7 @@ export function ProjectCard({ project, isActive = false }: ProjectCardProps) {
         <div className="flex items-start justify-between">
           <div className="space-y-1 flex-1">
             <div className="flex items-center gap-2">
-              <h3 className="text-base font-medium leading-tight">
+              <h3 className="text-sm font-medium leading-tight">
                 {project.title}
               </h3>
               <span className={`px-1.5 py-0.5 rounded text-xs ${getPriorityBgColor(project.priority)}`}>

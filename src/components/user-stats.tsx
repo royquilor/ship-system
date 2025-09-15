@@ -45,28 +45,28 @@ export function UserStats({ userProgress, projects }: UserStatsProps) {
       {/* Overview Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="text-center p-4 bg-card border rounded-lg">
-          <div className="text-2xl font-bold text-accent-blue">
+          <div className="text-sm font-bold text-accent-blue">
             {userProgress.level}
           </div>
           <div className="text-xs text-muted-foreground">Level</div>
         </div>
         
         <div className="text-center p-4 bg-card border rounded-lg">
-          <div className="text-2xl font-bold text-accent-green">
+          <div className="text-sm font-bold text-accent-green">
             {userProgress.totalXP}
           </div>
           <div className="text-xs text-muted-foreground">Total XP</div>
         </div>
         
         <div className="text-center p-4 bg-card border rounded-lg">
-          <div className="text-2xl font-bold text-accent-yellow">
+          <div className="text-sm font-bold text-accent-yellow">
             {userProgress.currentStreak}
           </div>
           <div className="text-xs text-muted-foreground">Day Streak</div>
         </div>
         
         <div className="text-center p-4 bg-card border rounded-lg">
-          <div className="text-2xl font-bold text-accent-red">
+          <div className="text-sm font-bold text-accent-red">
             {completedProjects.length}
           </div>
           <div className="text-xs text-muted-foreground">Completed</div>
@@ -76,7 +76,7 @@ export function UserStats({ userProgress, projects }: UserStatsProps) {
       {/* Project Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold">Project Overview</h3>
+          <h3 className="text-sm font-semibold">Project Overview</h3>
           <div className="space-y-3">
             <div className="flex justify-between items-center">
               <span className="text-sm text-muted-foreground">Active Projects</span>
@@ -104,7 +104,7 @@ export function UserStats({ userProgress, projects }: UserStatsProps) {
         </div>
 
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold">Streak & Consistency</h3>
+          <h3 className="text-sm font-semibold">Streak & Consistency</h3>
           <div className="space-y-3">
             <div className="flex justify-between items-center">
               <span className="text-sm text-muted-foreground">Current Streak</span>
@@ -129,7 +129,7 @@ export function UserStats({ userProgress, projects }: UserStatsProps) {
       {/* XP Progress to Next Level */}
       <div className="space-y-2">
         <div className="flex justify-between items-center">
-          <h3 className="text-lg font-semibold">Level Progress</h3>
+          <h3 className="text-sm font-semibold">Level Progress</h3>
           <span className="text-sm text-muted-foreground">
             Level {userProgress.level}
           </span>
@@ -150,7 +150,7 @@ export function UserStats({ userProgress, projects }: UserStatsProps) {
 
       {/* Achievement Stats */}
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Achievements</h3>
+        <h3 className="text-sm font-semibold">Achievements</h3>
         <AchievementStats achievements={userProgress.achievements || []} />
       </div>
     </div>

@@ -12,11 +12,15 @@ import { Priority } from '@/types';
 import { getRandomRealityCheck } from '@/lib/project-utils';
 
 interface ProjectCreateDialogProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
-export function ProjectCreateDialog({ children }: ProjectCreateDialogProps) {
-  const [open, setOpen] = useState(false);
+export function ProjectCreateDialog({ children, open: controlledOpen, onOpenChange }: ProjectCreateDialogProps) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
+  const setOpen = onOpenChange || setInternalOpen;
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [priority, setPriority] = useState<Priority>('medium');
@@ -60,9 +64,11 @@ export function ProjectCreateDialog({ children }: ProjectCreateDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger asChild>
-        {children}
-      </DialogTrigger>
+      {children && (
+        <DialogTrigger asChild>
+          {children}
+        </DialogTrigger>
+      )}
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-base font-mono">
